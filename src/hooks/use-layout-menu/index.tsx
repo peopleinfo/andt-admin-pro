@@ -8,6 +8,9 @@ import { usePreferencesStore } from "#src/store/preferences";
 import { Button, Dropdown } from "antd";
 import { useTranslation } from "react-i18next";
 
+/**
+ * @description Generate menu items for page layout.
+ */
 function menuItems(t: TFunction<"translation", undefined>) {
 	return [
 		{
@@ -28,6 +31,9 @@ function menuItems(t: TFunction<"translation", undefined>) {
 	];
 }
 
+/**
+ * @description Custom hook for layout menu management.
+ */
 export function useLayoutMenu() {
 	const { t } = useTranslation();
 	const pageLayout = usePreferencesStore(state => state.pageLayout);

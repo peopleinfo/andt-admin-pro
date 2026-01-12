@@ -31,7 +31,7 @@ export function RegisterPassword() {
 	const { setFormMode } = useContext(FormModeContext);
 
 	const handleFinish = async () => {
-		window.$message?.success("注册成功");
+		window.$message?.success("Registration successful");
 	};
 
 	return (

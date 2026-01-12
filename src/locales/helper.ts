@@ -1,12 +1,12 @@
 /**
- * 通用的语言模块映射类型，表示可以嵌套的对象结构
+ * @description Generic language module mapping type, representing a nested object structure.
  */
 interface LanguageModule<T> {
 	[key: string]: T | any
 }
 
 /**
- * 语言文件的参数类型，用于描述导入的语言文件集合
+ * @description Language file parameter type, used to describe the set of imported language files.
  */
 type LanguageFileMap = Record<string, LanguageModule<LanguageFileMap>>;
 

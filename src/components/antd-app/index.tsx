@@ -15,7 +15,7 @@ export function AntdApp({ children }: AntdAppProps) {
 	const { token: antdTokens } = antdTheme.useToken();
 
 	useEffect(() => {
-		/* 打印查看支持的 token */
+		/* Log supported tokens when needed. */
 		// console.log("antdTokens", antdTokens);
 		setupAntdThemeTokensToHtml(antdTokens);
 	}, [antdTokens]);

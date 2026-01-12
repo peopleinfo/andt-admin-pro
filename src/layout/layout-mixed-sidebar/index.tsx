@@ -22,7 +22,7 @@ interface LayoutMixedSidebarProps {
 const emptyArray: MenuItemType[] = [];
 const zero = 0;
 /**
- * 双列布局侧边栏
+ * @description Dual column layout sidebar.
  */
 export default function LayoutMixedSidebar({
 	computedSidebarWidth = zero,

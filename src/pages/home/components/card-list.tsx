@@ -23,17 +23,17 @@ export default function CardList() {
 
 	const CARD_LIST = [
 		{
-			title: t("home.newVisits"),
+			title: t("Live Matches"),
 			data: 102_400,
 			icon: <UserOutlined />,
 		},
 		{
-			title: t("home.messages"),
+			title: t("Active Bets"),
 			data: 81212,
 			icon: <MessageOutlined />,
 		},
 		{
-			title: t("home.purchases"),
+			title: t("Total Turnover"),
 			data: 9280,
 			icon: <MoneyCollectOutlined />,
 		},

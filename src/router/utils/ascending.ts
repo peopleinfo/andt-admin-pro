@@ -1,12 +1,16 @@
 import type { AppRouteRecordRaw } from "#src/router/types";
 
-/** 按照路由中 order 升序来排序路由 */
+/**
+ * @description Sort routes in ascending order based on the 'order' property in the route handle.
+ */
 export function ascending(arr: AppRouteRecordRaw[]) {
 	return arr.map((routeItem, routeIndex) => ({
 		...routeItem,
 		handle: {
 			...routeItem.handle,
-			// 当 order 不存在时，根据顺序自动创建
+			/**
+			 * @description Automatically create 'order' based on the index if it doesn't exist.
+			 */
 			order: routeItem?.handle?.order || routeIndex + 2,
 		},
 	})).sort(

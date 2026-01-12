@@ -12,13 +12,12 @@ export interface FullscreenButtonProps extends Omit<ButtonProps, "target"> {
 }
 
 /**
- * 全屏按钮组件
- *
- * @param target 全屏目标元素
- * @param fullscreenIcon 全屏时图标
- * @param fullscreenExitIcon 退出全屏时图标
- * @param restProps 其他属性
- * @returns 返回全屏按钮组件
+ * @description Fullscreen button component.
+ * @param target The target element to be displayed in fullscreen.
+ * @param fullscreenIcon The icon displayed when entering fullscreen.
+ * @param fullscreenExitIcon The icon displayed when exiting fullscreen.
+ * @param restProps Other properties.
+ * @returns The fullscreen button component.
  */
 export const FullscreenButton: React.FC<FullscreenButtonProps> = ({
 	target,

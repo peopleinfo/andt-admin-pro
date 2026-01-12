@@ -5,7 +5,7 @@ export const getLanguageItems: () => any = (
 ) => {
 	return [
 		{
-			label: "简体中文",
+			label: "Simplified Chinese",
 			// Menu
 			key: "zh-CN",
 			// Select

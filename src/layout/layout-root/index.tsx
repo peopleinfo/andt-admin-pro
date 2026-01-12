@@ -8,14 +8,13 @@ import { isString } from "#src/utils/is";
 import { NProgress } from "#src/utils/progress";
 import { toggleHtmlClass } from "#src/utils/toggle-html-class";
 
-import { useEffect } from "react";
+import { isValidElement, useEffect } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation, useMatches } from "react-router";
 
 /**
- * @zh 根布局组件
- * @en Root layout component
+ * @description Root layout component.
  */
 export default function LayoutRoot() {
 	const matches = useMatches();
@@ -31,14 +30,17 @@ export default function LayoutRoot() {
 			return;
 		}
 		/**
-		 * @zh authGuardDependencies 为将要请求用户信息的 useEffect 的依赖项，如果为 true 当前路由为 404 路由，则不替换 document.title
-		 * @en authGuardDependencies is the dependency of useEffect that will request user information. If it's true,
+		 * @description authGuardDependencies is the dependency of useEffect that will request user information. If it's true, the current route is a 404 route, so document.title is not replaced.
 		 */
 		const authGuardDependencies = !whiteRouteNames.includes(location.pathname) && isLogin && !isAuthorized;
 		if (!authGuardDependencies) {
 			const currentRoute = matches[matches.length - 1];
-			const documentTitle = currentRoute.handle?.title as React.ReactElement | string;
-			const newTitle = isString(documentTitle) ? documentTitle : documentTitle?.props?.children;
+			const documentTitle = currentRoute.handle?.title;
+			const newTitle = isString(documentTitle)
+				? documentTitle
+				: (isValidElement<{ children?: React.ReactNode }>(documentTitle)
+					? String(documentTitle.props.children ?? "")
+					: "");
 			document.title = t(newTitle) || document.title;
 		}
 	}, [enableDynamicTitle, language, location]);
@@ -54,8 +56,7 @@ export default function LayoutRoot() {
 	}, [isDark]);
 
 	/**
-	 * @zh 关闭页面加载进度条，配合 ROOT_ROUTE_ID 路由的 loader 和 shouldRevalidate 使用
-	 * @en Close the page loading progress bar, used with the loader and shouldRevalidate of the ROOT_ROUTE_ID route
+	 * @description Close the page loading progress bar, used with the loader and shouldRevalidate of the ROOT_ROUTE_ID route.
 	 */
 	useEffect(() => {
 		NProgress.done();

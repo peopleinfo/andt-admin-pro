@@ -1,2 +1,4 @@
-packages:
-  - docs
+onlyBuiltDependencies:
+  - es5-ext
+  - esbuild
+  - simple-git-hooks

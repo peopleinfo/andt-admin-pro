@@ -36,6 +36,21 @@ react-antd-admin is a middle and back-office solution based on React Hooks, Vite
 
 [react-antd-admin Documentation](https://condorheroblog.github.io/react-antd-admin/docs/)
 
+## Deployment
+
+Quick commands:
+
+```bash
+docker compose -f docker-compose.test.yml up -d --build
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+## Production Checklist
+
+- Set `VITE_BASE` if serving from a sub-path.
+- Verify `/healthz` responds 200 on the target port.
+- Ensure reverse proxy/CDN does not strip SPA fallback to `/index.html`.
+
 ## Usage
 
 ### GitHub Template
@@ -92,17 +107,6 @@ Thanks to the following excellent projects for providing inspiration:
 
 - [vue-vben-admin](https://github.com/vbenjs/vue-vben-admin)  for design inspiration
 - [vue-pure-admin](https://github.com/pure-admin/vue-pure-admin) for business logic inspiration
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=condorheroblog/react-antd-admin&type=Date)](https://star-history.com/#condorheroblog/react-antd-admin&Date)
-
-## Sponsor
-
-If this project was helpful to you, you can buy the author a takeaway meal.
-
-![Sponsor](https://camo.githubusercontent.com/b61a54a08ff3a1392f191016d6c0d7537559bb4fa19ae1d27fadfd1de5796289/68747470733a2f2f636f6e646f726865726f626c6f672e6769746875622e696f2f72656163742d616e74642d61646d696e2f646f63732f73706f6e736f722e706e67)
-
 
 ## License
 

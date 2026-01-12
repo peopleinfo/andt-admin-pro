@@ -21,11 +21,12 @@ const __APP_INFO__ = {
 };
 
 const isDev = process.env.NODE_ENV === "development";
+const basePath = process.env.VITE_BASE ?? (isDev ? "/" : "/react-antd-admin/");
 
 // https://vitejs.dev/config/
 export default defineConfig({
 
-	base: isDev ? "/" : "/react-antd-admin/",
+	base: basePath,
 	plugins: [
 		tailwindcss(),
 		react(),
@@ -50,12 +51,13 @@ export default defineConfig({
 			enableBuild: false,
 		}),
 		/**
-		 * 点击页面 DOM 打开 IDE 并将光标自动定位到源代码位置
+		 * @description Click on a DOM element to open the IDE and automatically position the cursor at the source code location.
 		 *
-		 * macOS 默认组合键 Option + Shift
-		 * Windows 默认组合键 Alt + Shift
-		 * 在 Web 页面上按住组合键时，移动鼠标即会在 DOM 上出现遮罩层并显示相关信息，鼠标点击一下，将自动打开 IDE 并将光标定位到元素对应的代码位置
-		 * 更多用法看 https://inspector.fe-dev.cn/guide/start.html
+		 * macOS default key combination: Option + Shift
+		 * Windows default key combination: Alt + Shift
+		 * When holding the key combination on a web page, moving the mouse will show a mask over the DOM and display related information.
+		 * Clicking will automatically open the IDE and position the cursor at the corresponding code location.
+		 * For more usage, see https://inspector.fe-dev.cn/guide/start.html
 		 */
 		codeInspectorPlugin({
 			bundler: "vite",
@@ -63,7 +65,7 @@ export default defineConfig({
 		}),
 
 		/**
-		 * 按需加载图标
+		 * @description On-demand icon loading.
 		 * https://github.com/antfu/unplugin-icons
 		 */
 		Icons({

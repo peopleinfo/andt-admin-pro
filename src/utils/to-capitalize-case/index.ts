@@ -1,6 +1,5 @@
 /**
- * @zh 将字符串的首字母转换为大写
- * @en Convert the first letter of a string to uppercase
+ * @description Convert the first letter of a string to uppercase
  *
  * @example
  * ```ts

@@ -72,7 +72,7 @@ export default function FirstColumnMenu({
 						items={menus as MenuProps["items"]}
 						theme={isDark ? "dark" : sidebarTheme}
 						/**
-						 * 使用 onClick 替代 onSelect 事件，原因是当子路由激活父菜单时，点击父菜单依然可以正常导航。
+						 * Use onClick instead of onSelect event because when a sub-route activates a parent menu, clicking the parent menu can still navigate normally.
 						 * @see https://github.com/user-attachments/assets/cf67a973-f210-45e4-8278-08727ab1b8ce
 						 */
 						onClick={({ key }) => handleMenuSelect?.(key, "horizontal")}

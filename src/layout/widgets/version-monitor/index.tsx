@@ -4,12 +4,13 @@ import { useTranslation } from "react-i18next";
 
 interface AppVersionMonitorProps {
 	/**
-	 * @zh 轮训时间，单位：分钟，默认 1 分钟
-	 * @en Polling time, unit: minute, default 1 minute
+	 * @description Polling time, unit: minute, default 1 minute.
 	 * @default 1
 	 */
 	checkUpdatesInterval?: number
-	// 检查更新的地址
+	/**
+	 * @description The URL to check for updates.
+	 */
 	checkUpdateUrl?: string
 }
 
@@ -21,7 +22,7 @@ export function AppVersionMonitor({
 	const { t } = useTranslation();
 	const currentVersionTag = useRef("");
 	const lastVersionTag = useRef("");
-	const timer = useRef<ReturnType<typeof setInterval>>();
+	const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
 	function handleNotice(versionTag: string) {
 		currentVersionTag.current = versionTag;
@@ -91,7 +92,9 @@ export function AppVersionMonitor({
 		}
 
 		if (lastVersionTag.current !== versionTag) {
-			clearInterval(timer.current);
+			if (timer.current) {
+				clearInterval(timer.current);
+			}
 			handleNotice(versionTag);
 		}
 	}
@@ -116,7 +119,7 @@ export function AppVersionMonitor({
 			return;
 		}
 
-		// 首次运行时，获取当前版本号（防止 Nginx 缓存了 index.html）
+		// On the first run, get the current version number (to prevent Nginx from caching index.html).
 		if (!lastVersionTag.current) {
 			const currentVersionTag = await getVersionTag(true);
 			if (!currentVersionTag) {
@@ -132,8 +135,10 @@ export function AppVersionMonitor({
 	}
 
 	function stop() {
-		clearInterval(timer.current);
-		timer.current = undefined;
+		if (timer.current) {
+			clearInterval(timer.current);
+		}
+		timer.current = null;
 	}
 
 	useEffect(() => {

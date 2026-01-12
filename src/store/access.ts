@@ -11,13 +11,21 @@ import { generateMenuItemsFromRoutes } from "#src/router/utils/generate-menu-ite
 import { create } from "zustand";
 
 interface AccessState {
-	// 路由菜单
+	/**
+	 * @description Route menus.
+	 */
 	wholeMenus: MenuItemType[]
-	// 有权限的 React Router 路由
+	/**
+	 * @description Authorized React Router routes.
+	 */
 	routeList: AppRouteRecordRaw[]
-	// 扁平化后的路由，路由 id 作为索引 key
+	/**
+	 * @description Flattened routes, using route ID as the index key.
+	 */
 	flatRouteList: Record<string, AppRouteRecordRaw>
-	// 是否获取到权限
+	/**
+	 * @description Whether permissions have been checked.
+	 */
 	isAccessChecked: boolean
 }
 
@@ -38,7 +46,9 @@ export const useAccessStore = create<AccessState & AccessAction>(set => ({
 
 	setAccessStore: (routes) => {
 		const newRoutes = ascending([...baseRoutes, ...routes]);
-		/* 添加新的路由到根路由 */
+		/**
+		 * @description Add new routes to the root route.
+		 */
 		router.patchRoutes(ROOT_ROUTE_ID, routes);
 		const flatRouteList = flattenRoutes(newRoutes);
 		const wholeMenus = generateMenuItemsFromRoutes(newRoutes);
@@ -53,7 +63,9 @@ export const useAccessStore = create<AccessState & AccessAction>(set => ({
 	},
 
 	reset: () => {
-		/* 移除动态路由 */
+		/**
+		 * @description Remove dynamic routes.
+		 */
 		router._internalSetRoutes(rootRoute);
 		set(initialState);
 	},

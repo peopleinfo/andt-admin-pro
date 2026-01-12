@@ -2,13 +2,13 @@ import { useAuthStore } from "#src/store/auth";
 import { rememberRoute } from "#src/utils/remember-route";
 
 /**
- * 跳转到登录页面
+ * Redirect to login page.
  *
- * @returns 无返回值
+ * @returns void
  */
 export function goLogin() {
-	// 重置登录状态
+	// Reset auth state
 	useAuthStore.getState().reset();
-	// 跳转到登录页面，并带上需要记住的路由信息
+	// Redirect to login page with remembered route info
 	window.location.href = `${import.meta.env.BASE_URL}login${rememberRoute()}`;
 }

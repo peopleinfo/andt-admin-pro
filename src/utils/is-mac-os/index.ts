@@ -1,7 +1,7 @@
 /**
- * 检查当前运行环境是否为 macOS。
+ * Checks if the current operating system is macOS.
  *
- * 通过检查 navigator.userAgent 字符串来判断当前运行环境。
+ * Determines the OS by checking the navigator.userAgent string.
  */
 export function isMacOs() {
 	const macRegex = /macintosh|mac os x/i;

@@ -24,12 +24,12 @@ export default function Profile() {
 	};
 
 	const handleFinish = async () => {
-		window.$message?.success("更新基本信息成功");
+		window.$message?.success("Update basic information successfully");
 	};
 
 	return (
 		<BasicContent className="max-w-md ml-10">
-			<h3>我的资料</h3>
+			<h3>My Profile</h3>
 			<ProForm
 				layout="vertical"
 				onFinish={handleFinish}
@@ -41,11 +41,11 @@ export default function Profile() {
 			>
 				<Form.Item
 					name="avatar"
-					label="头像"
+					label="Avatar"
 					rules={[
 						{
 							required: true,
-							message: "请输入您的昵称!",
+							message: "Please enter your nickname!",
 						},
 					]}
 				>
@@ -53,31 +53,31 @@ export default function Profile() {
 				</Form.Item>
 				<ProFormText
 					name="username"
-					label="用户名"
+					label="Username"
 					rules={[
 						{
 							required: true,
-							message: "请输入您的用户名!",
+							message: "Please enter your username!",
 						},
 					]}
 				/>
 				<ProFormText
 					name="email"
-					label="邮箱"
+					label="Email"
 					rules={[
 						{
 							required: true,
-							message: "请输入您的邮箱!",
+							message: "Please enter your email!",
 						},
 					]}
 				/>
 				<ProFormDigit
 					name="phoneNumber"
-					label="联系电话"
+					label="Phone Number"
 					rules={[
 						{
 							required: true,
-							message: "请输入您的联系电话!",
+							message: "Please enter your phone number!",
 						},
 					]}
 				>
@@ -86,8 +86,8 @@ export default function Profile() {
 				<ProFormTextArea
 					allowClear
 					name="description"
-					label="个人简介"
-					placeholder="个人简介"
+					label="Biography"
+					placeholder="Biography"
 				/>
 			</ProForm>
 		</BasicContent>

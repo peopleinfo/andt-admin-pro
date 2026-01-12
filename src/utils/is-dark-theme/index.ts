@@ -1,8 +1,8 @@
 /**
- * 判断当前主题是否为深色主题
+ * Determines whether the current theme is dark.
  *
- * @param theme 主题名称，可选值为 'dark'、'light' 或 'auto'
- * @returns 如果当前主题为深色主题，则返回 true；否则返回 false
+ * @param theme Theme name, can be 'dark', 'light', or 'auto'
+ * @returns Returns true if the current theme is dark, otherwise returns false
  */
 export function isDarkTheme(theme: string) {
 	let dark = theme === "dark";

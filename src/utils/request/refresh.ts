@@ -9,106 +9,106 @@ import { goLogin } from "./go-login";
 let isRefreshing = false;
 
 /**
- * 刷新token并重新发起请求
+ * Refreshes the token and retries the request.
  *
- * @param request 请求对象
- * @param options 请求选项
- * @param refreshToken 刷新token
- * @returns 响应对象
- * @throws 刷新 token 失败时抛出异常
+ * @param request Request object
+ * @param options Request options
+ * @param refreshToken Refresh token
+ * @returns Response object
+ * @throws Throws an error when token refresh fails
  */
 export async function refreshTokenAndRetry(request: Request, options: Options, refreshToken: string) {
 	if (!isRefreshing) {
 		isRefreshing = true;
 		try {
-			// 调用 fetchRefreshToken 函数，使用传入的 refreshToken 获取新的 token 和 refreshToken
+			// Call fetchRefreshToken to get new token and refreshToken
 			const freshResponse = await fetchRefreshToken({ refreshToken });
-			// 从响应中提取新的 token
+			// Extract new token from response
 			const newToken = freshResponse.result.token;
-			// 从响应中提取新的 refreshToken
+			// Extract new refreshToken from response
 			const newRefreshToken = freshResponse.result.refreshToken;
-			// 将新的 token 和 refreshToken 保存到 userStore 中
+			// Save new token and refreshToken to auth store
 			useAuthStore.setState({ token: newToken, refreshToken: newRefreshToken });
-			// 调用 onRefreshed 函数，传入新的 token
+			// Notify subscribers that token has been refreshed
 			onRefreshed(newToken);
 
-			// 设置请求的 Authorization 头部为新的 token
-			// 重试当前请求
+			// Set Authorization header with new token
+			// Retry current request
 			request.headers.set(AUTH_HEADER, `Bearer ${newToken}`);
-			// 使用新的 token 重新发起请求
+			// Re-send request with new token
 			return ky(request, options);
 		}
 		catch (error) {
-			// 调用 onRefreshFailed 函数，传入错误对象
-			// refreshToken 认证未通过，拒绝所有等待的请求
+			// Notify subscribers that token refresh failed
+			// Refresh token authentication failed, reject all pending requests
 			onRefreshFailed(error);
-			// 跳转到登录页
+			// Redirect to login page
 			goLogin();
-			// 抛出错误
+			// Throw error
 			throw error;
 		}
 		finally {
-			// 无论是否发生错误，都将 isRefreshing 设置为 false
+			// Reset isRefreshing regardless of outcome
 			isRefreshing = false;
 		}
 	}
 	else {
-		// 等待 token 刷新完成
+		// Wait for token refresh to complete
 		return new Promise<KyResponse>((resolve, reject) => {
-			// 添加刷新订阅者
+			// Add subscriber for token refresh
 			addRefreshSubscriber({
-				// 当 token 刷新成功后，将新的 token 设置到请求的 Authorization 头部，并重新发起请求
+				// When token refresh succeeds, update headers and retry request
 				resolve: async (newToken) => {
 					request.headers.set(AUTH_HEADER, `Bearer ${newToken}`);
 					resolve(ky(request, options));
 				},
-				// 当 token 刷新失败时，拒绝当前 Promise
+				// When token refresh fails, reject the current Promise
 				reject,
 			});
 		});
 	}
 }
 
-// 定义一个数组，用于存储所有等待 token 刷新的订阅者
-// 每个订阅者对象包含 resolve 和 reject 方法，分别用于在 token 刷新成功或失败时调用
+// Array to store subscribers waiting for token refresh
+// Each subscriber contains resolve and reject methods
 let refreshSubscribers: Array<{
-	resolve: (token: string) => void // 当 token 刷新成功时调用的函数，传入新的 token
-	reject: (error: any) => void // 当 token 刷新失败时调用的函数，传入错误信息
+	resolve: (token: string) => void // Success callback with new token
+	reject: (error: any) => void // Failure callback with error
 }> = [];
 
 /**
- * 当 token 刷新成功时，通知所有等待的订阅者。
- * 遍历所有订阅者，调用其 resolve 方法，并传入新的 token。
- * 然后清空订阅者列表，准备下一次 token 刷新。
+ * Notify all waiting subscribers when token refresh is successful.
+ * Iterate through subscribers and call resolve with new token.
+ * Clear subscribers list after notification.
  *
- * @param token 刷新后的令牌字符串
+ * @param token Refreshed token string
  */
 function onRefreshed(token: string) {
 	refreshSubscribers.forEach(subscriber => subscriber.resolve(token));
-	refreshSubscribers = []; // 清空订阅者列表
+	refreshSubscribers = []; // Clear subscribers list
 }
 
 /**
- * 当 token 刷新失败时，通知所有等待的订阅者。
- * 遍历所有订阅者，调用其 reject 方法，并传入错误信息。
- * 然后清空订阅者列表。
+ * Notify all waiting subscribers when token refresh fails.
+ * Iterate through subscribers and call reject with error.
+ * Clear subscribers list.
  *
- * @param error 刷新失败时产生的错误信息
+ * @param error Error information from refresh failure
  */
 function onRefreshFailed(error: any) {
 	refreshSubscribers.forEach(subscriber => subscriber.reject(error));
-	refreshSubscribers = []; // 清空订阅者列表
+	refreshSubscribers = []; // Clear subscribers list
 }
 
 /**
- * 添加一个新的订阅者到列表中。
- * 订阅者对象应包含 resolve 和 reject 方法。
+ * Add a new subscriber to the list.
+ * Subscriber object should contain resolve and reject methods.
  *
- * @param subscriber 订阅者对象，包含 resolve 和 reject 方法
+ * @param subscriber Subscriber object with resolve and reject methods
  */
 function addRefreshSubscriber(subscriber: {
-	resolve: (token: string) => void // 当 token 刷新成功时调用的函数
-	reject: (error: any) => void // 当 token 刷新失败时调用的函数
+	resolve: (token: string) => void // Success callback
+	reject: (error: any) => void // Failure callback
 }) {
-	refreshSubscribers.push(subscriber); // 将新的订阅者添加到列表中
+	refreshSubscribers.push(subscriber); // Push new subscriber to the list
 }

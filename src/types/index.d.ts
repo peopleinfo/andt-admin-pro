@@ -1,6 +1,5 @@
 /**
- * 接口返回数据格式
- * data: 接口返回数据
+ * @description API response data format.
  */
 interface ApiResponse<T> {
 	code: number
@@ -10,8 +9,7 @@ interface ApiResponse<T> {
 }
 
 /**
- * 数组形式的接口返回数据格式
- * list: 接口返回数据
+ * @description API list response data format.
  */
 interface ApiListResponse<T> extends ApiResponse<T> {
 	result: {
@@ -22,7 +20,7 @@ interface ApiListResponse<T> extends ApiResponse<T> {
 }
 
 /**
- * 拉取表格请求参数
+ * @description Request parameters for table data.
  */
 interface ApiTableRequest extends Record<string, any> {
 	cqs?: string

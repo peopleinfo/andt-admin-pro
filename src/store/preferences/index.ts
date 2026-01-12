@@ -8,7 +8,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 /**
- * 默认偏好设置
+ * @description Default preferences.
  */
 export const DEFAULT_PREFERENCES = {
 	/* ================== General ================== */
@@ -71,22 +71,26 @@ export const DEFAULT_PREFERENCES = {
 } satisfies PreferencesState;
 
 /**
- * 偏好设置操作接口
+ * @description Preferences action interface.
  */
 interface PreferencesAction {
 	reset: () => void
 	changeSiteTheme: (theme: ThemeType) => void
 	changeLanguage: (language: LanguageType) => void
 	setPreferences: {
-		// 单个 key-value 更新
+		/**
+		 * @description Single key-value update.
+		 */
 		<T>(key: string, value: T): void
-		// 对象形式批量更新
+		/**
+		 * @description Object batch update.
+		 */
 		<T extends Partial<PreferencesState>>(preferences: T): void
 	}
 }
 
 /**
- * 偏好设置状态管理
+ * @description Preferences state management.
  */
 export const usePreferencesStore = create<
 	PreferencesState & PreferencesAction
@@ -96,7 +100,7 @@ export const usePreferencesStore = create<
 			...DEFAULT_PREFERENCES,
 
 			/**
-			 * 更新偏好设置
+			 * @description Update preferences.
 			 */
 			setPreferences: (...args: any[]) => {
 				if (args.length === 1) {
@@ -114,7 +118,7 @@ export const usePreferencesStore = create<
 			},
 
 			/**
-			 * 更新主题
+			 * @description Update theme.
 			 */
 			changeSiteTheme: (theme) => {
 				set(() => {
@@ -123,7 +127,7 @@ export const usePreferencesStore = create<
 			},
 
 			/**
-			 * 更新语言
+			 * @description Update language.
 			 */
 			changeLanguage: (language) => {
 				set(() => {
@@ -132,7 +136,7 @@ export const usePreferencesStore = create<
 			},
 
 			/**
-			 * 重置状态
+			 * @description Reset state.
 			 */
 			reset: () => {
 				set(() => {

@@ -14,8 +14,7 @@ import { useDebounceFn } from "ahooks";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 /**
- * @zh 获取布局内容区域的样式
- * @en Get the style of the layout content area
+ * @description Get the style of the layout content area.
  */
 export function useLayoutContentStyle() {
 	const contentElement = useRef<HTMLDivElement>(null);
@@ -65,26 +64,44 @@ export function useLayoutContentStyle() {
 	return { contentElement, overlayStyle, visibleDomRect };
 }
 
+/**
+ * @description Hook for layout header style management.
+ */
 export function useLayoutHeaderStyle() {
 	const cssVarControls = useCssVar(CSS_VARIABLE_LAYOUT_HEADER_HEIGHT);
 
 	return {
+		/**
+		 * @description Get layout header height.
+		 */
 		getLayoutHeaderHeight: () => {
 			return Number.parseInt(`${cssVarControls.get()}`, 10);
 		},
+		/**
+		 * @description Set layout header height.
+		 */
 		setLayoutHeaderHeight: (height: number) => {
 			cssVarControls.set(`${height}px`);
 		},
 	};
 }
 
+/**
+ * @description Hook for layout footer style management.
+ */
 export function useLayoutFooterStyle() {
 	const cssVarControls = useCssVar(CSS_VARIABLE_LAYOUT_FOOTER_HEIGHT);
 
 	return {
+		/**
+		 * @description Get layout footer height.
+		 */
 		getLayoutFooterHeight: () => {
 			return Number.parseInt(`${cssVarControls.get()}`, 10);
 		},
+		/**
+		 * @description Set layout footer height.
+		 */
 		setLayoutFooterHeight: (height: number) => {
 			cssVarControls.set(`${height}px`);
 		},

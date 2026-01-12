@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+yarn-error.log
+dist
+build
+coverage
+.git
+.vscode
+*.local
+Dockerfile
+docker-compose*.yml

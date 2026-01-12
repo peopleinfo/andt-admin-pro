@@ -21,11 +21,16 @@ interface UserAction {
 	reset: () => void
 };
 
+/**
+ * @description User state management.
+ */
 export const useUserStore = create<UserState & UserAction>()(
-
 	set => ({
 		...initialState,
 
+		/**
+		 * @description Fetch user information.
+		 */
 		getUserInfo: async () => {
 			const response = await fetchUserInfo();
 			set({
@@ -34,12 +39,13 @@ export const useUserStore = create<UserState & UserAction>()(
 			return response.result;
 		},
 
+		/**
+		 * @description Reset state.
+		 */
 		reset: () => {
 			return set({
 				...initialState,
 			});
 		},
-
 	}),
-
 );

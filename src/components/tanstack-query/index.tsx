@@ -6,12 +6,12 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 const queryClient = new QueryClient({
 	defaultOptions: {
 		queries: {
-			refetchOnWindowFocus: false, // 窗口聚焦时是否重新获取数据
-			refetchOnReconnect: false, // 网络恢复时是否重新获取数据
-			retry: 0, // 重试次数
+			refetchOnWindowFocus: false, // Refetch when the window regains focus
+			refetchOnReconnect: false, // Refetch when the network reconnects
+			retry: 0, // Retry count
 		},
 		mutations: {
-			retry: 0, // 重试次数
+			retry: 0, // Retry count
 		},
 	},
 });

@@ -64,7 +64,7 @@ export function Preferences({ ...restProps }: ButtonProps) {
 			<ConfigProvider
 				theme={{
 					/**
-					 * 当侧边栏深色模式，且是顶部导航或者混合导航时，会影响下面组件的样式，所以这里要重置算法
+					 * When the sidebar is in dark mode, and it is top navigation or mixed navigation, it will affect the style of the components below, so the algorithm needs to be reset here.
 					 */
 					algorithm: isDark
 						? antdTheme.darkAlgorithm

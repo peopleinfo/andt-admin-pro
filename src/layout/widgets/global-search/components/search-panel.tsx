@@ -18,7 +18,9 @@ interface SearchPanelProps {
 export function SearchPanel({ menuItem, active, enter, setActiveKey, showCloseButton, removeHistoryItem }: SearchPanelProps) {
 	const { t } = useTranslation();
 
-	const isExternalLink = isValidElement(menuItem?.label);
+	const label = menuItem?.label;
+	const isExternalLink = isValidElement(label);
+	const isLabelElement = isValidElement<{ children?: React.ReactNode }>(label);
 
 	function handleMouseEnter(key: string) {
 		setActiveKey(key);
@@ -41,7 +43,11 @@ export function SearchPanel({ menuItem, active, enter, setActiveKey, showCloseBu
 				<div className="flex items-center justify-between">
 					<div className="flex items-center">
 						{menuItem.icon && <div className="mr-3">{menuItem.icon}</div>}
-						<span>{isValidElement(menuItem?.label) ? cloneElement(menuItem.label, {}, t(menuItem.label.props.children)) : t(`${menuItem?.label}`)}</span>
+						<span>
+							{isLabelElement
+								? cloneElement(label, {}, t(String(label.props.children ?? "")))
+								: t(`${label}`)}
+						</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<div className="opacity-50">{menuItem.key}</div>

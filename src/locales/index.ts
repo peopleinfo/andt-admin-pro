@@ -36,8 +36,8 @@ export const i18nInitOptions: InitOptions = {
 		const currentLanguage = i18next.language;
 		if (!["404"].includes(translationKey) && import.meta.env.DEV) {
 			/**
+			 * @description For message format, refer to: https://github.com/intlify/vue-i18n/blob/v11.1.2/packages/shared/src/warn.ts
 			 * @see https://www.i18next.com/overview/api#missingkeyhandler
-			 * 消息的格式参考：https://github.com/intlify/vue-i18n/blob/v11.1.2/packages/shared/src/warn.ts
 			 */
 			console.warn(`[i18n] Not found '${translationKey}' key in '${currentLanguage}' locale messages.`);
 		}

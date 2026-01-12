@@ -1,0 +1,11 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_BASE: /
+    image: react-antd-admin:test
+    ports:
+      - "8081:80"
+    volumes:
+      - ./nginx.test.conf:/etc/nginx/conf.d/default.conf:ro

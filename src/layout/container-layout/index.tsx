@@ -25,8 +25,7 @@ import { Logo } from "../widgets/logo";
 const { useBreakpoint } = Grid;
 
 /**
- * Please do not use this component through lazy, otherwise the switching routing page will flash.
- * 请不要通过 lazy 使用这个组件，否则切换路由页面会发生闪动。
+ * @description Please do not use this component through lazy, otherwise the switching routing page will flash.
  *
  * NO:
  * const ContainerLayout = lazy(() => import("#src/layout/container-layout"));
@@ -67,7 +66,7 @@ export default function ContainerLayout() {
 		}
 		const currentSidebarWidth = sidebarCollapsed ? sideCollapsedWidth : sidebarWidth;
 		if (isTwoColumnNav) {
-			/* 双列导航，第一列默认宽度 */
+			/* Two-column navigation, add the width of the first column */
 			return currentSidebarWidth + (firstColumnWidthInTwoColumnNavigation ?? 0);
 		}
 		if (sidebarEnableState) {
@@ -87,8 +86,7 @@ export default function ContainerLayout() {
 	]);
 
 	/**
-	 * @zh 计算 header 和 tabbar 的高度
-	 * @en Calculate the height of header and tabbar
+	 * @description Calculate the height of header and tabbar.
 	 */
 	const headerWrapperHeight = useMemo(() => {
 		let height = headerHeight;

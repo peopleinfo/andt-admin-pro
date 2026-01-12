@@ -18,9 +18,10 @@ import { matchRoutes, Navigate, useLocation, useNavigate, useSearchParams } from
 import { removeDuplicateRoutes } from "./utils";
 
 /**
- * @zh 路由白名单 1. 不进行权限校验， 2. 不会触发请求，例如用户信息接口
- * @en Routes whitelist 1. No permission verification, 2. Will not trigger requests, such as user information interface
- * @example "privacy-policy", "terms-of-service" and so on.
+ * @description Route whitelist:
+ * 1. No permission verification required.
+ * 2. Will not trigger requests for user information, etc.
+ * @example "privacy-policy", "terms-of-service", etc.
  */
 const noLoginWhiteList = Array.from(whiteRouteNames).filter(item => item !== loginPath);
 
@@ -29,8 +30,7 @@ interface AuthGuardProps {
 }
 
 /**
- * @zh AuthGuard 组件，用于权限验证，代码的顺序很重要，不要随意调整
- * @en AuthGuard component, used for permission verification. The order of the code is important and should not be arbitrarily adjusted
+ * @description AuthGuard component for permission verification. The order of logic is critical.
  */
 export function AuthGuard({ children }: AuthGuardProps) {
 	const navigate = useNavigate();
@@ -47,32 +47,27 @@ export function AuthGuard({ children }: AuthGuardProps) {
 	const isPathInNoLoginWhiteList = noLoginWhiteList.includes(pathname);
 
 	/**
-	 * @zh 异步获取用户信息和路由配置
-	 * @en Fetch user information and route configuration asynchronously
+	 * @description Asynchronously fetch user information and route configuration.
 	 */
 	useEffect(() => {
 		async function fetchUserInfoAndRoutes() {
 			/**
-			 * @zh 登录跳转，防止闪烁
-			 * @en Login redirect, prevent flicker
+			 * @description Show loading to prevent flicker during redirect.
 			 */
 			setupLoading();
 
 			/**
-			 * @zh 初始化一个空数组来存放 Promise 对象
-			 * @en Initialize an empty array to hold Promise objects
+			 * @description Initialize promises array.
 			 */
 			const promises = [];
 
 			/**
-			 * @zh 获取用户信息
-			 * @en Fetch user information
+			 * @description Fetch user information.
 			 */
 			promises.push(getUserInfo());
 
 			/**
-			 * @zh 启用了后端路由，且路由从单独接口中获取，则发起请求
-			 * @en If backend routing is enabled and the route is obtained from a separate interface, then initiate a request
+			 * @description If backend routing is enabled and routes are fetched from a separate API.
 			 */
 			if (enableBackendAccess && isSendRoutingRequest) {
 				promises.push(fetchAsyncRoutes());
@@ -82,31 +77,30 @@ export function AuthGuard({ children }: AuthGuardProps) {
 			const [userInfoResult, routeResult] = results;
 			const routes = [];
 			const latestRoles = [];
+
 			/**
-			 * @zh 从用户接口中获取角色信息
-			 * @en Fetch role information from the user interface
+			 * @description Extract roles from the user info API response.
 			 */
 			if (userInfoResult.status === "fulfilled" && "roles" in userInfoResult.value) {
 				latestRoles.push(...userInfoResult.value?.roles ?? []);
 			}
+
 			/**
-			 * @zh 启用了后端路由且路由从用户接口中获取
-			 * @en If backend routing is enabled and the route is obtained from the user interface
+			 * @description If backend routing is enabled and routes are included in the user info API response.
 			 */
 			if (enableBackendAccess && !isSendRoutingRequest && userInfoResult.status === "fulfilled" && "menus" in userInfoResult.value) {
 				routes.push(...await generateRoutesFromBackend(userInfoResult.value?.menus ?? []));
 			}
+
 			/**
-			 * @zh 启用了后端路由且路由从单独接口中获取
-			 * @en If backend routing is enabled and the route is obtained from a separate interface
+			 * @description If backend routing is enabled and routes are fetched from a separate API.
 			 */
 			if (enableBackendAccess && isSendRoutingRequest && routeResult.status === "fulfilled" && "result" in routeResult.value) {
 				routes.push(...await generateRoutesFromBackend(routeResult.value?.result ?? []));
 			}
 
 			/**
-			 * @zh 启用了前端路由
-			 * @en If frontend routing is enabled
+			 * @description If frontend routing is enabled.
 			 */
 			if (enableFrontendAceess) {
 				routes.push(...generateRoutesByFrontend(accessRoutes, latestRoles));
@@ -117,8 +111,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 
 			const hasError = results.some(result => result.status === "rejected");
 			/**
-			 * @zh 网络请求失败，跳转到 500 页面
-			 * @en Network request failed, redirect to 500 page
+			 * @description Handle network request failures by redirecting to the 500 page.
 			 */
 			if (hasError) {
 				const unAuthorized = results.some((result: any) => result.reason.response.status === 401);
@@ -128,39 +121,25 @@ export function AuthGuard({ children }: AuthGuardProps) {
 			}
 
 			/**
-			 *
-			 * @zh 开启动态路由条件下需要替换当前路由？
-			 * 1. 浏览器导航进入动态路由地址，例如 /system/user
-			 * 2. 动态路由未添加到路由，所以地址栏中依然是 /system/user 但匹配到的路由是 fallback (path = "*") 路由
-			 * 3. 添加完动态路由后，使用 replace 替换当前路由，触发程序重新匹配到 /system/user 路由
-			 *
-			 * Refer：https://router.vuejs.org/guide/advanced/dynamic-routing#Adding-routes
-			 *
-			 * @en Under the condition of dynamic routing, do you need to replace the current route?
-			 * 1. Browser navigation into a dynamic routing address, such as /system/user
-			 * 2. The dynamic route is not added to the route, so the address bar is still /system/user but the matched route is the fallback (path = "*") route
-			 * 3. After adding the dynamic route, use replace to replace the current route and trigger the program to match /system/user again
+			 * @description Replace current route to trigger re-matching after dynamic routes are added.
+			 * 1. Browser navigates to a dynamic route like /system/user.
+			 * 2. Route is not yet added, so it matches the fallback (*) route.
+			 * 3. After adding dynamic routes, use replace to force re-matching to /system/user.
+			 * Reference: https://router.vuejs.org/guide/advanced/dynamic-routing#Adding-routes
 			 */
 			navigate(`${pathname}${search}`, {
 				replace: true,
 				/**
-				 * @zh 保证替换路由前不会显示 404 页面（登录页面，网速切换为 3G 会闪烁显示 404 页面）
-				 * @en Ensure that the 404 page will not be displayed before replacing the route
+				 * @description Use flushSync to prevent 404 page flicker during route replacement.
 				 */
 				flushSync: true,
 			});
 		}
 		/**
-		 * @zh 只有在以下条件下才执行获取用户信息和路由的逻辑
-		 * 1. 非路由白名单
-		 * 2. 已登录
-		 * 3. 未获取到用户信息和路由信息
-		 *
-		 * @en The logic of obtaining user information and routes is only executed under the following conditions
-		 * 1. Not in the route whitelist
-		 * 2. Logged in
-		 * 3. Unable to obtain user information and route information
-		 *
+		 * @description Execute user info and route fetching only if:
+		 * 1. Not in the route whitelist.
+		 * 2. Logged in.
+		 * 3. User info and routes are not yet loaded.
 		 */
 		if (!whiteRouteNames.includes(pathname) && isLogin && !isAuthorized) {
 			fetchUserInfoAndRoutes();
@@ -168,8 +147,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 	}, [pathname, isLogin, isAuthorized]);
 
 	/**
-	 * @zh 路由白名单
-	 * @en Route whitelist
+	 * @description Handle route whitelist.
 	 * @see {noLoginWhiteList}
 	 */
 	if (isPathInNoLoginWhiteList) {
@@ -178,15 +156,14 @@ export function AuthGuard({ children }: AuthGuardProps) {
 	}
 
 	/**
-	 * @zh 未登录条件下的处理逻辑
-	 * @en Processing logic under unlogged conditions
+	 * @description Handling logic for unauthenticated users.
 	 */
 	/* --------------- Start ------------------ */
 	if (!isLogin) {
 		hideLoading();
-		// 未登录且目标页不是登录页，则跳转到登录页
+		// If not logged in and not on the login page, redirect to login.
 		if (pathname !== loginPath) {
-			// pathname 长度大于 1，则携带当前路径跳转登录页，否则直接跳转登录页
+			// Include current path as redirect parameter if it's not the root.
 			const redirectPath = pathname.length > 1 ? `${loginPath}?redirect=${pathname}${search}` : loginPath;
 			return (
 				<Navigate
@@ -195,7 +172,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
 				/>
 			);
 		}
-		// 未登录且目标页是登录页，保留登录页
+		// Stay on the login page if not logged in.
 		else {
 			return children;
 		}
@@ -203,17 +180,12 @@ export function AuthGuard({ children }: AuthGuardProps) {
 	/* --------------- End ------------------ */
 
 	/**
-	 * @zh 登录条件下的处理逻辑
-	 * @en Processing logic under logged conditions
+	 * @description Handling logic for authenticated users.
 	 */
 	/* --------------- Start ------------------ */
 
 	/**
-	 * @zh 已登录条件下，匹配 login 路由，跳转到首页
-	 * 放到用户信息前，因为 login 路由不会请求用户信息，所以放在前面判断
-	 *
-	 * @en Under logged conditions, match the login route and jump to the home page
-	 * Put it before user information, because the login route will not request user information, so put it in front to judge
+	 * @description If logged in and attempting to access the login page, redirect to home.
 	 */
 	if (pathname === loginPath) {
 		/**
@@ -237,31 +209,27 @@ export function AuthGuard({ children }: AuthGuardProps) {
 	}
 
 	/**
-	 * @zh 等待获取用户信息
-	 * @en  Waiting for user information to be obtained
+	 * @description Wait for user information to be loaded.
 	 */
 	if (!isAuthorized) {
 		return null;
 	}
 	/**
-	 * @zh 等待获取路由信息
-	 * @en Waiting for route information to be obtained
+	 * @description Wait for route information to be checked.
 	 */
 	if (!isAccessChecked) {
 		return null;
 	}
 
 	/**
-	 * @zh 隐藏加载动画
-	 * @en Hide loading animation
+	 * @description Hide loading animation.
 	 */
 	hideLoading();
 
 	/**
-	 * @zh 如果是根路由则跳转到首页（获取完用户信息之后跳转到默认首页，防止请求两次用户信息接口）
-	 * @en If it is the root route, jump to the home page (jump to the default home page after obtaining user information to prevent requesting twice for user information interface)
-	 * @zh pathname 返回的是相对 import.meta.env.BASE_URL 的路径，所以这里是相对于 BASE_URL 的根路由 "/"
-	 * @en pathname returns the path relative to import.meta.env.BASE_URL, so here is the root route "/" relative to BASE_URL
+	 * @description If accessing the root route, redirect to the home page after user info is loaded.
+	 * This prevents duplicate user info requests.
+	 * Note: pathname is relative to import.meta.env.BASE_URL.
 	 */
 	if (pathname === "/") {
 		return (
@@ -275,15 +243,13 @@ export function AuthGuard({ children }: AuthGuardProps) {
 	/* --------------- End ------------------ */
 
 	/**
-	 * @zh 路由权限校验逻辑
-	 * @en Route permission verification logic
+	 * @description Route permission verification.
 	 */
 	const routeRoles = currentRoute?.handle?.roles;
 	const ignoreAccess = currentRoute?.handle?.ignoreAccess;
 
 	/**
-	 * @zh 忽略权限校验
-	 * @en Ignore permission verification
+	 * @description Skip verification if ignoreAccess is true.
 	 */
 	if (ignoreAccess === true) {
 		return children;
@@ -293,15 +259,13 @@ export function AuthGuard({ children }: AuthGuardProps) {
 		routeList,
 		pathname,
 		/**
-		 * @zh pathname 返回的是相对 import.meta.env.BASE_URL 的路径，所以不需要指定第三个参数 basename 了
-		 * @en pathname returns the path relative to import.meta.env.BASE_URL, so there is no need to specify the third parameter basename
+		 * @description pathname is relative to BASE_URL, so basename is not needed here.
 		 */
 	) ?? [];
 
 	const hasChildren = matches[matches.length - 1]?.route?.children?.filter(item => !item.index)?.length;
 	/**
-	 * @zh 如果当前路由有子路由，则跳转到 404 页面
-	 * @en If the current route has sub-routes, jump to the 404 page
+	 * @description If the current route has child routes, redirect to the 404 page.
 	 */
 	if (hasChildren && hasChildren > 0) {
 		return (
@@ -313,18 +277,13 @@ export function AuthGuard({ children }: AuthGuardProps) {
 	}
 
 	/**
-	 * @zh 角色权限校验
-	 * @en Role permission verification
+	 * @description Role-based permission check.
 	 */
 	const hasRoutePermission = userRoles.some(role => routeRoles?.includes(role));
 	/**
-	 * @zh 权限校验逻辑：
-	 * 1. 如果路由上没有携带 roles，视为无权限路由，等同于 ignoreAccess 为 true
-	 * 2. 未通过权限校验的路由，取消当前路由导航，并转到 403 页面
-	 *
-	 * @en Role permission verification logic:
-	 * 1. If there is no role on the route, it is considered as a permissionless route, equivalent to ignoreAccess being true
-	 * 2. For routes that do not pass permission verification, cancel the current route navigation and jump to the 403 page
+	 * @description Permission verification logic:
+	 * 1. If no roles are defined on the route, it's considered public (same as ignoreAccess: true).
+	 * 2. If roles are defined but the user doesn't have any of them, redirect to the 403 page.
 	 */
 	if (routeRoles && routeRoles.length && !hasRoutePermission) {
 		return (
@@ -337,15 +296,16 @@ export function AuthGuard({ children }: AuthGuardProps) {
 
 	return children;
 }
+
 /**
- * 验证路由跳转是否正确的步骤：
- * 1. 未登录情况下，输入 login 路由
- * 2. 未登录情况下，输入非 login 路由
- * 3. 已登录情况下，使用系统的退出登录，然后再次登录
- * 4. 任选一个非 home 页面，使用开发者工具清除 localStorage，刷新页面之后进行登录
- * 5. 已登录情况下，输入 login 路由
- * 6. 已登录情况下，输入非 login 路由
- * 7. 已登录情况下，输入 http://localhost:3333 跳转到 /home 路由，用户接口发送一次
- * 8. 已登录情况下，输入 http://localhost:3333/ 跳转到 /home 路由，用户接口发送一次
- * 9. 已登录情况下，输入 http://localhost:3333/home 跳转到 /home 路由，用户接口发送一次
+ * @description Steps to verify correct route navigation:
+ * 1. Not logged in, access the login route.
+ * 2. Not logged in, access a non-login route.
+ * 3. Logged in, log out using the system, then log in again.
+ * 4. Select a non-home page, clear localStorage in dev tools, refresh, then log in.
+ * 5. Logged in, access the login route.
+ * 6. Logged in, access a non-login route.
+ * 7. Logged in, access http://localhost:3333, should redirect to /home, user API called once.
+ * 8. Logged in, access http://localhost:3333/, should redirect to /home, user API called once.
+ * 9. Logged in, access http://localhost:3333/home, should redirect to /home, user API called once.
  */

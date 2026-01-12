@@ -10,9 +10,9 @@ import { useState } from "react";
 import { useDropdownMenu } from "../hooks/use-dropdown-menu";
 
 /**
- * TabOptions组件的属性接口
+ * @description Props for the TabOptions component.
  * @interface TabOptionsProps
- * @property {string} activeKey - 当前激活的标签页的key
+ * @property {string} activeKey - The key of the currently active tab.
  */
 interface TabOptionsProps {
 	activeKey: string
@@ -20,27 +20,27 @@ interface TabOptionsProps {
 }
 
 /**
- * TabOptions组件
- * 用于显示标签页的操作选项下拉菜单
- * @param {TabOptionsProps} props - 组件属性
- * @returns {JSX.Element} TabOptions组件
+ * @description TabOptions component.
+ * Used to display the dropdown menu for tab operations.
+ * @param {TabOptionsProps} props - Component properties.
+ * @returns {JSX.Element} TabOptions component.
  */
 export function TabOptions({ activeKey, className }: TabOptionsProps) {
 	const [isOpen, setIsOpen] = useState(false);
 	const [items, onClickMenu] = useDropdownMenu();
 
 	/**
-	 * 处理下拉菜单的显示状态变化
-	 * @param {boolean} open - 菜单是否打开
+	 * @description Handle changes in the display status of the dropdown menu.
+	 * @param {boolean} open - Whether the menu is open.
 	 */
 	const onOpenChange = (open: boolean) => {
 		setIsOpen(open);
 	};
 
 	/**
-	 * 处理菜单项点击事件
-	 * @param {object} param - 点击事件参数
-	 * @param {string} param.key - 被点击的菜单项的key
+	 * @description Handle menu item click events.
+	 * @param {object} param - Click event parameters.
+	 * @param {string} param.key - The key of the clicked menu item.
 	 */
 	const onClick: MenuProps["onClick"] = ({ key }) => {
 		onClickMenu(key, activeKey);

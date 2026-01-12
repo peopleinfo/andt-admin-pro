@@ -64,7 +64,7 @@ export default function Role() {
 						size="small"
 						disabled={!hasAccessByCodes(accessControlCodes.update)}
 						onClick={async () => {
-							/* 请求角色菜单权限 */
+							/* Request role menu permissions */
 							const responseData = await fetchMenuByRoleId({ id: record.id });
 							setIsOpen(true);
 							setTitle(t("system.role.editRole"));
@@ -110,7 +110,7 @@ export default function Role() {
 						total: responseData.result.total,
 					};
 				}}
-				headerTitle={`${t("common.menu.role")} （${t("common.demoOnly")}）`}
+				headerTitle={`${t("common.menu.role")} (${t("common.demoOnly")})`}
 				toolBarRender={() => [
 					<Button
 						key="add-role"

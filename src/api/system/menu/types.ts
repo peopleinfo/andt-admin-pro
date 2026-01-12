@@ -1,19 +1,64 @@
 export interface MenuItemType {
-	parentId: string // 上级菜单 id
-	id: number // 菜单 id
-	menuType: 0 | 1 | 2 | 3 // 菜单类型（0 代表菜单、1 代表 iframe、2 代表外链、3 代表按钮）
-	name: string // 菜单名称
-	path: string // 路由路径
-	component: string // 组件路径
-	order: number // 菜单顺序
-	icon: string // 菜单图标
-	currentActiveMenu: string // 激活路径
-	iframeLink: string // iframe 链接
-	keepAlive: number // 是否缓存页面
-	externalLink: string // 外链地址
-	hideInMenu: number // 是否在菜单中隐藏
-	ignoreAccess: number // 是否忽略权限
-	status: 1 // 状态（0 停用、1 启用）
+	/**
+	 * @description Parent menu id.
+	 */
+	parentId: string
+	/**
+	 * @description Menu id.
+	 */
+	id: number
+	/**
+	 * @description Menu type (0 menu, 1 iframe, 2 external link, 3 button).
+	 */
+	menuType: 0 | 1 | 2 | 3
+	/**
+	 * @description Menu name.
+	 */
+	name: string
+	/**
+	 * @description Route path.
+	 */
+	path: string
+	/**
+	 * @description Component path.
+	 */
+	component: string
+	/**
+	 * @description Menu order.
+	 */
+	order: number
+	/**
+	 * @description Menu icon.
+	 */
+	icon: string
+	/**
+	 * @description Active path.
+	 */
+	currentActiveMenu: string
+	/**
+	 * @description Iframe URL.
+	 */
+	iframeLink: string
+	/**
+	 * @description Cache page.
+	 */
+	keepAlive: number
+	/**
+	 * @description External link URL.
+	 */
+	externalLink: string
+	/**
+	 * @description Hide in menu.
+	 */
+	hideInMenu: number
+	/**
+	 * @description Ignore access control.
+	 */
+	ignoreAccess: number
+	/**
+	 * @description Status (0 disabled, 1 enabled).
+	 */
+	status: 1
 	createTime: number
 	updateTime: number
 }

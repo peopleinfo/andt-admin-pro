@@ -1,6 +1,5 @@
 /**
- * 如果在其他地方用到了路由跳转，将路由的 path 抽离出来，在此方便维护
- * 防止修改 path 时忘记修改其他地方的 path
+ * @description Centralized route path management to ensure consistency and easier maintenance across the application.
  */
 
 export const loginPath = "/login";

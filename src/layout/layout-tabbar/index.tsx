@@ -23,8 +23,7 @@ import { TabActionKeys, useDropdownMenu } from "./hooks/use-dropdown-menu";
 import { useStyles } from "./style";
 
 /**
- * LayoutTabbar 组件
- * 用于渲染和管理应用程序的标签页导航
+ * @description LayoutTabbar component. Used to render and manage tab navigation for the application.
  */
 export default function LayoutTabbar() {
 	// const { token } = theme.useToken();
@@ -39,6 +38,13 @@ export default function LayoutTabbar() {
 	const { activeKey, isRefresh, setActiveKey, setIsRefresh, openTabs, addTab, insertBeforeTab } = useTabsStore();
 	const [items, onClickMenu] = useDropdownMenu();
 
+	const getRouteTitleLabel = (title: unknown): string => {
+		if (isValidElement<{ children?: React.ReactNode }>(title)) {
+			return String(title.props.children ?? "");
+		}
+		return typeof title === "string" ? title : "";
+	};
+
 	const tabItems: TabItemProps[] = Array.from(openTabs.values()).map((item) => {
 		const tabLabel = item.newTabTitle ?? item.label;
 		return {
@@ -52,7 +58,7 @@ export default function LayoutTabbar() {
 	});
 
 	/**
-	 * 自动重置刷新状态
+	 * @description Automatically reset refresh status.
 	 */
 	useEffect(() => {
 		if (isRefresh) {
@@ -65,8 +71,8 @@ export default function LayoutTabbar() {
 	}, [isRefresh, setIsRefresh]);
 
 	/**
-	 * 处理标签页切换
-	 * @param {string} key - 被选中的标签页的key
+	 * @description Handle tab switching.
+	 * @param {string} key - The key of the selected tab.
 	 */
 	const handleChangeTabs = useCallback((key: string) => {
 		const historyState = openTabs.get(key)?.historyState || { search: "", hash: "" };
@@ -74,9 +80,9 @@ export default function LayoutTabbar() {
 	}, [openTabs]);
 
 	/**
-	 * 处理标签页编辑（关闭）
-	 * @param {React.MouseEvent | React.KeyboardEvent | string} key - 被编辑的标签页的key
-	 * @param {string} action - 编辑动作，这里只处理 "remove"
+	 * @description Handle tab editing (close).
+	 * @param {React.MouseEvent | React.KeyboardEvent | string} key - The key of the edited tab.
+	 * @param {string} action - Edit action, only "remove" is handled here.
 	 */
 	const handleEditTabs = useCallback<Required<TabsProps>["onEdit"]>((key, action) => {
 		if (action === "remove") {
@@ -85,10 +91,10 @@ export default function LayoutTabbar() {
 	}, [onClickMenu]);
 
 	/**
-	 * 自定义渲染标签栏，添加右键菜单功能
-	 * @param {object} tabBarProps - 标签栏属性
-	 * @param {React.ComponentType} DefaultTabBar - 默认标签栏组件
-	 * @returns {JSX.Element} 渲染的标签栏
+	 * @description Custom render tab bar, add right-click menu functionality.
+	 * @param {object} tabBarProps - Tab bar properties.
+	 * @param {React.ComponentType} DefaultTabBar - Default tab bar component.
+	 * @returns {JSX.Element} The rendered tab bar.
 	 */
 	const renderTabBar = useCallback<Required<TabsProps>["renderTabBar"]>((tabBarProps, DefaultTabBar) => {
 		return (
@@ -103,7 +109,7 @@ export default function LayoutTabbar() {
 	}, [tabItems, items, onClickMenu]);
 
 	/**
-	 * 生成标签栏额外内容
+	 * @description Generate tab bar extra content.
 	 */
 	const tabBarExtraContent = useMemo(() => ({
 		right: (
@@ -127,23 +133,23 @@ export default function LayoutTabbar() {
 	}), [isRefresh, activeKey, onClickMenu, tabbarShowMore, tabbarShowMaximize]);
 
 	/**
-	 * 活动标签页被关闭，自动导航到合适路由
+	 * @description Active tab is closed, automatically navigate to appropriate route.
 	 *
-	 * Warning：除了初次进入系统（例如登录），项目中请统一使用 navigate(import.meta.env.VITE_BASE_HOME_PATH) 替代直接使用 navigate("/")，原因如下：
-	 * 1. 直接导航到根路径("/")会导致路由根组件重新渲染
-	 * 2. 此组件将无法正确监听到 location 变化
-	 * 3. 会造成 activeKey 状态保持为上一个活动标签页（显示异常）
-	 * 4. 结果 location.pathname 是新的，activeKey 状态却是上一个活动标签页，导致导航异常。
+	 * Warning: Except for the first time entering the system (e.g., login), please use navigate(import.meta.env.VITE_BASE_HOME_PATH) instead of navigate("/") in the project for the following reasons:
+	 * 1. Directly navigating to the root path ("/") will cause the root route component to re-render.
+	 * 2. This component will not be able to correctly listen for location changes.
+	 * 3. It will cause the activeKey state to remain as the previous active tab (display abnormality).
+	 * 4. As a result, location.pathname is new, but activeKey state is the previous active tab, leading to navigation abnormality.
 	 */
 	useEffect(() => {
 		/**
-		 * 以下动作会触发活动标签页被关闭：
-		 * 1. 关闭当前标签页
-		 * 2. 当使用 关闭左边/右边/其他/所有标签页 功能，激活的标签页被关闭
+		 * The following actions will trigger the active tab being closed:
+		 * 1. Close current tab.
+		 * 2. When using Close Left/Right/Others/All tabs function, the active tab is closed.
 		 *
-		 * 此时 activeKey 是最新的，location.pathname 还未更新，使用 navigate 导航到最新的活动标签页，防止显示异常。
+		 * At this time, activeKey is the latest, location.pathname has not been updated yet, use navigate to navigate to the latest active tab to prevent display abnormality.
 		 *
-		 * 初次进入应用，activeKey 值为空，不触发自动导航
+		 * When first entering the application, activeKey is empty, so automatic navigation is not triggered.
 		 */
 		const historyState = openTabs.get(activeKey)?.historyState || { search: "", hash: "" };
 		const activeFullPath = activeKey + historyState.search + historyState.hash;
@@ -154,17 +160,17 @@ export default function LayoutTabbar() {
 	}, [activeKey]);
 
 	/**
-	 * 用户刷新当前页面，但不是默认 Tab 页面时，需要添加默认 Tab
+	 * @description When the user refreshes the current page, but it is not the default Tab page, the default Tab needs to be added.
 	 */
 	useEffect(() => {
-		// 检查默认 Tab 是否缺失
+		// Check if default Tab is missing.
 		const isDefaultTabMissing = !Array.from(openTabs.keys()).includes(import.meta.env.VITE_BASE_HOME_PATH);
 
 		if (isDefaultTabMissing) {
 			const routeTitle = flatRouteList[import.meta.env.VITE_BASE_HOME_PATH]?.handle?.title;
 			insertBeforeTab(import.meta.env.VITE_BASE_HOME_PATH, {
 				key: import.meta.env.VITE_BASE_HOME_PATH,
-				label: isValidElement(routeTitle) ? routeTitle?.props?.children : routeTitle,
+				label: getRouteTitleLabel(routeTitle),
 				closable: false,
 				draggable: false,
 			});
@@ -172,12 +178,12 @@ export default function LayoutTabbar() {
 	}, [openTabs, insertBeforeTab, flatRouteList]);
 
 	/**
-	 * 监听路由变化，添加标签页和激活标签页
+	 * @description Listen for route changes, add tabs and activate tabs.
 	 */
 	useEffect(() => {
 		const activePath = location.pathname;
 		const normalizedPath = removeTrailingSlash(activePath);
-		// tabbarEnable 变量会导致本组件挂载和卸载，normalizedPath 可能与 activeKey 相同，增加判断防止 addTab 重复添加
+		// The tabbarEnable variable causes this component to mount and unmount, normalizedPath may be the same as activeKey, add judgment to prevent duplicate addTab.
 		if (normalizedPath !== activeKey) {
 			setActiveKey(normalizedPath);
 
@@ -185,10 +191,10 @@ export default function LayoutTabbar() {
 
 			addTab(normalizedPath, {
 				key: normalizedPath,
-				// 保证 label 为 string 类型，存储到 sessionStorage。
-				label: isValidElement(routeTitle) ? routeTitle?.props?.children : routeTitle,
+				// Ensure label is string type, store to sessionStorage.
+				label: getRouteTitleLabel(routeTitle),
 				historyState: { search: location.search, hash: location.hash },
-				/* 登录之后跳转的默认路由，不可以关闭和拖拽 */
+				/* The default route jumped to after login cannot be closed or dragged. */
 				closable: normalizedPath !== import.meta.env.VITE_BASE_HOME_PATH,
 				draggable: normalizedPath !== import.meta.env.VITE_BASE_HOME_PATH,
 			});

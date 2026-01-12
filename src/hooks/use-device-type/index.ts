@@ -1,13 +1,11 @@
 import { useResponsive } from "ahooks";
 
 /**
- * 判断当前设备类型（移动设备、iPad、PC 等）
- *
+ * @description Determines the current device type (Mobile, iPad, PC, etc.).
  */
 export function useDeviceType() {
-	// 如果使用 useBreakpoint，注意 useResponsive 和 antd 的 useBreakpoint xs 的表现行为不一致
 	/**
-	 * useResponsive 默认的断点为：
+	 * @description Default breakpoints for useResponsive.
 	 * @see https://ahooks.js.org/hooks/use-responsive
 	 * {
 	 *   xs: 0,

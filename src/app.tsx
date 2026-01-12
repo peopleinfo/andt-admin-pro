@@ -98,7 +98,7 @@ export default function App() {
 	}, [theme, setEmulateTheme]);
 
 	/**
-	 * 更新页面颜色模式（灰色、色弱）
+	 * Update page color modes (grayscale, color-blind)
 	 */
 	const updateColorMode = () => {
 		const dom = document.documentElement;
@@ -122,7 +122,7 @@ export default function App() {
 				input={{ autoComplete: "off" }}
 				locale={getAntdLocale()}
 				theme={{
-					cssVar: true,
+					cssVar: {},
 					hashed: false,
 					algorithm:
 						isDark

@@ -1,4 +1,4 @@
-/* 不使用 tailwind.css 的 preflight，使用 antd 的 reset 样式，防止和 antd 的样式冲突 */
+/* Avoid Tailwind preflight; use Ant Design reset to prevent style conflicts */
 @layer reset, antd;
 
 /* @see https://ant.design/docs/react/compatible-style-cn#resetcss */

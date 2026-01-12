@@ -22,11 +22,16 @@ interface AuthAction {
 	reset: () => void
 };
 
+/**
+ * @description Authentication state management.
+ */
 export const useAuthStore = create<AuthState & AuthAction>()(
-
 	persist((set, get) => ({
 		...initialState,
 
+		/**
+		 * @description Login action.
+		 */
 		login: async (loginPayload) => {
 			const response = await fetchLogin(loginPayload);
 			set({
@@ -34,49 +39,53 @@ export const useAuthStore = create<AuthState & AuthAction>()(
 			});
 		},
 
+		/**
+		 * @description Logout action.
+		 */
 		logout: async () => {
 			/**
-			 * 1. 退出登录
+			 * @description 1. Log out.
 			 */
-
 			await fetchLogout();
-			/**
-			 * 2. 清空 token 等其他信息
-			 */
 
+			/**
+			 * @description 2. Clear token and other information.
+			 */
 			get().reset();
 		},
 
+		/**
+		 * @description Reset authentication state.
+		 */
 		reset: () => {
 			/**
-			 * 清空 token
+			 * @description Clear token.
 			 */
 			set({
 				...initialState,
 			});
+
 			/**
-			 * 清空用户信息
+			 * @description Clear user information.
 			 * @see {@link https://github.com/pmndrs/zustand?tab=readme-ov-file#read-from-state-in-actions | Read from state in actions}
 			 */
 			useUserStore.getState().reset();
 
 			/**
-			 * 清空权限信息
+			 * @description Clear permission information.
 			 * @see https://github.com/pmndrs/zustand?tab=readme-ov-file#readingwriting-state-and-reacting-to-changes-outside-of-components
 			 */
 			useAccessStore.getState().reset();
 
 			/**
-			 * 清空标签页
+			 * @description Clear tabs.
 			 */
 			useTabsStore.getState().resetTabs();
 
 			/**
-			 * 清空 keepAlive 缓存
-			 * 在 container-layout 组件中，根据 openTabs 自动刷新 keepAlive 缓存
+			 * @description Clear keepAlive cache.
+			 * In the container-layout component, the keepAlive cache is automatically refreshed based on openTabs.
 			 */
 		},
-
 	}), { name: getAppNamespace("access-token") }),
-
 );

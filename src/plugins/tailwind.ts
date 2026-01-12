@@ -16,11 +16,11 @@ export default plugin.withOptions(() => {
 			 */
 			colors: {
 				/**
-				 * 使用 Ant Design 的颜色系统来替代 Tailwind CSS 默认的颜色配置
-				 * 说明：对于亮色和暗色模式，除基础色板外的颜色会自动适配主题，无需额外配置（例如：bg-colorBorderSecondary）
-				 * 但基础色板（如 bg-cyan-100）仍需手动设置暗色模式样式
+				 * Use Ant Design's color system instead of Tailwind's default colors.
+				 * For light/dark mode, non-base palettes auto-adapt to the theme and need no extra config
+				 * (for example: bg-colorBorderSecondary). Base palettes (e.g. bg-cyan-100) still need
+				 * manual dark-mode styling.
 				 * @see https://ant.design/docs/spec/colors
-				 *
 				 */
 				...getColorPalettes,
 			},

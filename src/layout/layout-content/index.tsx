@@ -8,7 +8,7 @@ import { usePreferencesStore } from "#src/store/preferences";
 import { useTabsStore } from "#src/store/tabs";
 
 import { theme } from "antd";
-import KeepAlive, { useKeepAliveRef } from "keepalive-for-react";
+import { KeepAlive, useKeepAliveRef } from "keepalive-for-react";
 import { useEffect, useMemo } from "react";
 
 import { useLocation, useOutlet } from "react-router";
@@ -41,7 +41,7 @@ export default function LayoutContent() {
 	}, [pathname, search]);
 
 	/**
-	 * 当使用关闭当前标签页、关闭右侧标签页、关闭左侧标签页、关闭其他标签页、关闭所有标签页功能时，需要清除这个标签页的缓存
+	 * @description Clear the cache of a tab when it is closed using functions like close current tab, close tabs to the right, etc.
 	 */
 	useEffect(() => {
 		const cacheNodes = aliveRef.current?.getCacheNodes?.();
@@ -53,13 +53,13 @@ export default function LayoutContent() {
 	}, [openTabs]);
 
 	/**
-	 * 关闭多 tab 功能，清空所有的缓存页面
+	 * @description Clear all cached pages when the tab bar feature is disabled.
 	 */
 	useEffect(() => {
 		if (!tabbarEnable) {
 			const cacheNodes = aliveRef.current?.getCacheNodes?.();
 			cacheNodes?.forEach((node) => {
-				/* 不包含当前页面 */
+				/* Exclude current page. */
 				if (node.cacheKey !== cacheKey) {
 					aliveRef.current?.destroy(node.cacheKey);
 				}
@@ -67,19 +67,19 @@ export default function LayoutContent() {
 		}
 	}, [tabbarEnable]);
 
-	/* KeepAlive 的刷新 */
+	/* Refresh KeepAlive. */
 	useEffect(() => {
-		/* 仅在启用标签栏时生效 */
+		/* Only works when tab bar is enabled. */
 		if (tabbarEnable && isRefresh) {
 			aliveRef.current?.refresh();
 		}
 	}, [isRefresh]);
 
-	/* 路由设置 keepAlive = false 则不缓存页面 */
+	/* If keepAlive is set to false in route configuration, do not cache the page. */
 	const keepAliveExclude = useMemo(() => {
 		/**
-		 * 如果不开启多 tab 功能，则不需要 KeepAlive 功能
-		 * 为了保留页面的切换动画，只需要把所有的路由放到 exclude 数组中
+		 * KeepAlive functionality is not needed if tab bar is disabled.
+		 * To preserve page transition animations, simply add all routes to the exclude array.
 		 */
 		if (!tabbarEnable) {
 			return Object.keys(flatRouteList);

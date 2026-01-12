@@ -1,18 +1,18 @@
 /**
- * 统一管理权限常量，避免在项目中到处写死字符串，便于维护。
+ * Centralized management of permission constants to avoid hardcoding strings and facilitate maintenance.
  */
 
 /**
- * 按钮权限前缀
+ * Button permission prefix
  */
 export const permissionPrefix = "permission:button";
 
 /**
- * 常见按钮权限：
- * - get: 获取
- * - update: 更新
- * - delete: 删除
- * - add: 新增
+ * Common button permissions:
+ * - get: Retrieve
+ * - update: Update
+ * - delete: Delete
+ * - add: Add
  */
 export const accessControlCodes = {
 	get: `${permissionPrefix}:get`,

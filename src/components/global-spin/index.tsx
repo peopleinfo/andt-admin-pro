@@ -29,7 +29,7 @@ export function GlobalSpin({ children, className }: GlobalSpinProps) {
 	const classes = useStyles();
 	const spinning = useGlobalStore(state => state.globalSpin);
 	/**
-	 * 接口返回结果时间过短，页面可能会出现闪烁，使用 useSpinDelay 优化 Spin
+	 * If the interface returns results too quickly, the page might flicker. Use useSpinDelay to optimize Spin.
 	 *
 	 * @see https://github.com/ant-design/ant-design/issues/51828
 	 */

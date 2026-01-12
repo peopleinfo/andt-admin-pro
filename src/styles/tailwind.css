@@ -1,7 +1,7 @@
 @layer theme, base, antd, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 /*
-禁用 Tailwind Preflight，避免与 Ant Design 样式冲突
+Disable Tailwind Preflight to avoid conflicts with Ant Design styles
 @see https://tailwindcss.com/docs/preflight#disabling-preflight
 */
 /* @import "tailwindcss/preflight.css" layer(base); */
@@ -72,7 +72,7 @@
 
 /* @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants */
 /*
-添加 lang 伪类选择器
+Add lang pseudo-class variants
 
 @example
 ```
@@ -92,7 +92,7 @@ not-en-US:text-black
   }
 }
 
-/* 为每种语言创建不匹配变体 */
+/* Create non-matching variants for each language */
 @custom-variant not-en-US {
   &:where(:not(:lang(en-US))) {
     @slot;
@@ -105,5 +105,5 @@ not-en-US:text-black
   }
 }
 
-/* 为 Tailwind 添加自定义插件 */
+/* Add a custom plugin for Tailwind */
 @plugin "../plugins/tailwind.ts"

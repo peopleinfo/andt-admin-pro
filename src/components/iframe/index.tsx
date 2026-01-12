@@ -9,9 +9,9 @@ export function Iframe() {
 	const iframeLink = currentRoute.handle?.iframeLink;
 	const routeTitle = currentRoute.handle?.title;
 
-	const title = (
-		isValidElement(routeTitle) ? t(routeTitle?.props.children) : routeTitle
-	) as string;
+	const title = isValidElement<{ children?: React.ReactNode }>(routeTitle)
+		? t(String(routeTitle.props.children ?? ""))
+		: (typeof routeTitle === "string" ? routeTitle : "");
 
 	return iframeLink
 		? (

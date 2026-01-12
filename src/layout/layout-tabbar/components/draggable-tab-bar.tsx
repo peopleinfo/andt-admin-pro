@@ -13,9 +13,11 @@ import { CSS } from "@dnd-kit/utilities";
 import { Dropdown } from "antd";
 import { cloneElement } from "react";
 
+type DraggableElementProps = React.HTMLAttributes<HTMLElement> & React.RefAttributes<HTMLElement>;
+
 interface DraggableTabPaneProps extends React.HTMLAttributes<HTMLElement> {
 	"data-node-key": string
-	"children": React.ReactElement
+	children: React.ReactElement<DraggableElementProps>
 }
 
 export function DraggableTabNode({ className, children, ...props }: DraggableTabPaneProps) {
@@ -50,7 +52,7 @@ interface DraggableTabBarProps {
 }
 
 export function DraggableTabBar({ tabBarProps, DefaultTabBar, tabItems, items, onClickMenu }: DraggableTabBarProps) {
-	// activationConstraint 设置拖拽传感器，激活条件为指针移动至少 5 像素
+	// Set the drag sensor with an activation constraint: drag is triggered after moving the pointer at least 5 pixels.
 	const sensor = useSensor(PointerSensor, { activationConstraint: { distance: 5 } });
 	const changeTabOrder = useTabsStore(state => state.changeTabOrder);
 
@@ -72,6 +74,8 @@ export function DraggableTabBar({ tabBarProps, DefaultTabBar, tabItems, items, o
 			>
 				<DefaultTabBar {...tabBarProps}>
 					{(node) => {
+						const nodeProps = node.props as DraggableElementProps;
+						const nodeElement = node as React.ReactElement<DraggableElementProps>;
 						return (
 							<Dropdown
 								key={node.key}
@@ -81,7 +85,13 @@ export function DraggableTabBar({ tabBarProps, DefaultTabBar, tabItems, items, o
 								}}
 								trigger={["contextMenu"]}
 							>
-								{tabItems.some(tabItem => tabItem.key === node.key && tabItem.draggable === false) ? node : <DraggableTabNode {...node.props}>{node}</DraggableTabNode>}
+								{tabItems.some(tabItem => tabItem.key === node.key && tabItem.draggable === false)
+									? node
+									: (
+										<DraggableTabNode data-node-key={String(node.key)} {...nodeProps}>
+											{nodeElement}
+										</DraggableTabNode>
+									)}
 							</Dropdown>
 						);
 					}}

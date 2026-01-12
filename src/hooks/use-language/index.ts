@@ -4,17 +4,26 @@ import { usePreferencesStore } from "#src/store/preferences";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
+/**
+ * @description Custom hook for language management.
+ */
 export function useLanguage() {
 	const { i18n } = useTranslation();
 	const { changeLanguage } = usePreferencesStore();
 
+	/**
+	 * @description Handle language change.
+	 */
 	const handleChangeLanguage = useCallback(
 		async (locale: LanguageType) => {
-			// store language
+			/**
+			 * @description Update language in preferences store.
+			 */
 			changeLanguage(locale);
-			// react-i18n language
+			/**
+			 * @description Update react-i18next language.
+			 */
 			await i18n.changeLanguage(locale);
-			// If you need to reload the page, please delete `key={lng}` in other files
 		},
 		[changeLanguage, i18n],
 	);

@@ -1,7 +1,8 @@
 /**
- * 完整版菜单比较多，将 sort 抽离出来，在此方便维护
+ * @description Centralized menu order management for easier maintenance.
  *
- * 菜单排序，越小越靠前，最好以 10 为基数递增
+ * Menu items are sorted in ascending order (smaller numbers appear first).
+ * It is recommended to use increments of 10.
  */
 
 export const home = 1;

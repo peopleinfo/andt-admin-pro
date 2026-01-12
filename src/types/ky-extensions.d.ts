@@ -1,19 +1,19 @@
 import "ky";
 
 /**
- * 扩展 `ky` 的 `Options` 类型
- * 使用 `ignoreLoading` 设置是否忽略加载动画
+ * @description Extend `ky`'s `Options` type.
+ * Use `ignoreLoading` to set whether to ignore the loading animation.
  */
 declare module "ky" {
 	interface Options {
 		/**
-		 * 设置忽略全局加载动画
+		 * @description Set to ignore global loading animation.
 		 */
 		ignoreLoading?: boolean
 	}
 	interface NormalizedOptions {
 		/**
-		 * 设置忽略全局加载动画
+		 * @description Set to ignore global loading animation.
 		 */
 		ignoreLoading?: boolean
 	}

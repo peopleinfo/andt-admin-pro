@@ -9,9 +9,9 @@ interface TabMaximizeProps {
 	className?: string
 }
 /**
- * 切换标签页最大化 / 最小化
+ * @description Toggle tab maximization / minimization.
  *
- * @returns 返回标签页最大化 / 最小化的按钮组件
+ * @returns Returns the button component for tab maximization / minimization.
  */
 export function TabMaximize({ className }: TabMaximizeProps) {
 	/**
@@ -21,7 +21,7 @@ export function TabMaximize({ className }: TabMaximizeProps) {
 	const { isMaximize } = useTabsStore(useShallow(state => ({ isMaximize: state.isMaximize })));
 	const { toggleMaximize } = useTabsStore(useShallow(state => ({ toggleMaximize: state.toggleMaximize })));
 
-	/** 切换最大化 / 最小化 */
+	/** Toggle maximization / minimization. */
 	const onClick = () => {
 		toggleMaximize(!isMaximize);
 	};

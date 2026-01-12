@@ -38,11 +38,7 @@ function injectViewTransitionStyles() {
 }
 
 /**
- * @zh 主题切换组件
- * 允许用户通过按钮切换网站的亮色和暗色主题
- *
- * @en Theme Button Component
- * Allows users to toggle between light and dark themes of the website via a button
+ * @description Theme toggle component that allows users to switch between light and dark themes.
  */
 export function ThemeButton({ ...restProps }: ButtonProps) {
 	const { isDark, changeSiteTheme } = usePreferences();

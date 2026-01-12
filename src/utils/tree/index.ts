@@ -1,10 +1,10 @@
 /**
- * @description 构造树型结构数据
- * @param data 数据源
- * @param id id字段 默认id
- * @param parentId 父节点字段，默认parentId
- * @param children 子节点字段，默认children
- * @returns 追加字段后的树
+ * @description Construct tree structure data
+ * @param data Data source
+ * @param id ID field, default 'id'
+ * @param parentId Parent ID field, default 'parentId'
+ * @param children Children field, default 'children'
+ * @returns Tree with appended fields
  */
 export function handleTree(data: any[], id?: string, parentId?: string, children?: string): any {
 	if (!Array.isArray(data)) {
@@ -55,16 +55,16 @@ export function handleTree(data: any[], id?: string, parentId?: string, children
 }
 
 export interface TreeConfigOptions {
-	// 子属性的名称，默认为'children'
+	// Name of child property, default is 'children'
 	childProps: string
 }
 
 /**
- * @zh_CN 遍历树形结构，并返回所有节点中指定的值。
- * @param tree 树形结构数组
- * @param getValue 获取节点值的函数
- * @param options 作为子节点数组的可选属性名称。
- * @returns 所有节点中指定的值的数组
+ * @description Traverse the tree structure and return specified values from all nodes.
+ * @param tree Array of tree structure
+ * @param getValue Function to get node value
+ * @param options Optional property name for children array.
+ * @returns Array of specified values from all nodes
  */
 export function traverseTreeValues<T, V>(
 	tree: T[],
@@ -97,11 +97,11 @@ export function traverseTreeValues<T, V>(
 }
 
 /**
- * 根据条件过滤给定树结构的节点，并以原有顺序返回所有匹配节点的数组。
- * @param tree 要过滤的树结构的根节点数组。
- * @param filter 用于匹配每个节点的条件。
- * @param options 作为子节点数组的可选属性名称。
- * @returns 包含所有匹配节点的数组。
+ * Filters nodes of a given tree structure based on conditions and returns an array of all matching nodes in their original order.
+ * @param tree Root node array of the tree structure to be filtered.
+ * @param filter Condition used to match each node.
+ * @param options Optional property name for children array.
+ * @returns Array containing all matching nodes.
  */
 export function filterTree<T extends Record<string, any>>(
 	tree: T[],
@@ -128,10 +128,10 @@ export function filterTree<T extends Record<string, any>>(
 }
 
 /**
- * 根据条件重新映射给定树结构的节点
- * @param tree 要过滤的树结构的根节点数组。
- * @param mapper 用于map每个节点的条件。
- * @param options 作为子节点数组的可选属性名称。
+ * Remaps nodes of a given tree structure based on conditions.
+ * @param tree Root node array of the tree structure to be filtered.
+ * @param mapper Mapper function for each node.
+ * @param options Optional property name for children array.
  */
 export function mapTree<T, V extends Record<string, any>>(
 	tree: T[],

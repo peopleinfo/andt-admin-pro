@@ -1,21 +1,17 @@
 import type { AppRouteRecordRaw } from "#src/router/types";
 
 /**
- * 为路由对象添加一个唯一的 ID，替代路由自动生成的 id，该 ID 默认为路由的路径（path）
- * {
- *   path: '/dashboard',
- * }
+ * @description Adds a unique ID to route objects, replacing the automatically generated ID.
+ * The ID defaults to the route path.
  *
- * 转化后
- *
- * {
- *   path: '/dashboard',
- *   id: '/dashboard',
- * }
+ * @example
+ * { path: '/dashboard' } -> { path: '/dashboard', id: '/dashboard' }
  */
 export function addRouteIdByPath(routes: AppRouteRecordRaw[], parentId = "") {
 	return routes.map((route) => {
-		// 如何是 index 路由，则 id 为父级路径 + "/"
+		/**
+		 * @description If it is an index route, the ID is the parent path followed by "/".
+		 */
 		const newRoute = { ...route, id: route.index ? `${parentId}/` : route.path };
 
 		if (newRoute.children && newRoute.children.length > 0) {

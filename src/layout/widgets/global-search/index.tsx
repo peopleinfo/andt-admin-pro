@@ -18,8 +18,7 @@ import { SearchFooter } from "./components/search-footer";
 import { SearchPanel } from "./components/search-panel";
 
 /**
- * @zh 偏平化可跳转的菜单项
- * @en Flat menu item that can be jumped
+ * @description Flat menu item that can be jumped.
  */
 function transformMenuToFlatMenu(menus: MenuItemType[], flatMap: MenuItemType[] = []) {
 	if (menus && menus.length === 0)
@@ -66,8 +65,7 @@ export function GlobalSearch() {
 	}
 
 	/**
-	 * @zh 将指定索引的元素滚动到视图中
-	 * @en Scroll the specified index element into view
+	 * @description Scroll the specified index element into view.
 	 */
 	function scrollSelectedIntoView(index: number) {
 		if (listRef.current) {
@@ -80,8 +78,7 @@ export function GlobalSearch() {
 	}
 
 	/**
-	 * @zh 从搜索历史中移除指定的记录
-	 * @en Remove the specified record from search history
+	 * @description Remove the specified record from search history.
 	 */
 	function removeHistoryItem(key: string) {
 		setSearchHistory(prev => prev!.filter(item => item !== key));
@@ -100,7 +97,7 @@ export function GlobalSearch() {
 		if (index === -1)
 			return;
 
-		const activeIndex = (index + direction + length) % length; // 确保 index 在范围内循环
+		const activeIndex = (index + direction + length) % length; // Ensure index loops within range
 		const activeNameKey = resultOptions[activeIndex].key;
 
 		setActiveKey(activeNameKey);
@@ -116,8 +113,8 @@ export function GlobalSearch() {
 		}
 		const matchRoutes = searchMenuList.filter((menuItem) => {
 			let labelText = "";
-			if (isValidElement(menuItem.label)) {
-				labelText = menuItem.label.props.children;
+			if (isValidElement<{ children?: React.ReactNode }>(menuItem.label)) {
+				labelText = String(menuItem.label.props.children ?? "");
 			}
 			if (isString(menuItem.label)) {
 				labelText = menuItem.label;
@@ -139,17 +136,16 @@ export function GlobalSearch() {
 
 	/** key up */
 	function handleUp() {
-		handleKeyPress(-1); // 方向 -1 表示向上
+		handleKeyPress(-1); // Direction -1 means up
 	}
 
 	/** key down */
 	function handleDown() {
-		handleKeyPress(1); // 方向 1 表示向下
+		handleKeyPress(1); // Direction 1 means down
 	}
 
 	/**
-	 * @zh 快捷键打开搜索面板
-	 * @en Shortcut key to open the search panel
+	 * @description Shortcut key to open the search panel.
 	 */
 	useKeyPress(["meta.K"], () => {
 		if (!open) {
@@ -236,7 +232,7 @@ export function GlobalSearch() {
 						flexGrow: "1",
 						overflow: "hidden",
 					},
-					content: {
+					container: {
 						padding: 0,
 						height: isMobile ? "100vh" : undefined,
 						display: isMobile ? "flex" : "block",

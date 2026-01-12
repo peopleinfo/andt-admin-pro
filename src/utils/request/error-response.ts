@@ -2,38 +2,37 @@ import { isObject } from "#src/utils/is";
 import { message } from "#src/utils/static-antd";
 
 /**
- * 处理错误响应
+ * Handles error responses.
  *
- * @param response 响应对象
- * @returns 响应对象
+ * @param response Response object
+ * @returns Response object
  */
 export async function handleErrorResponse(response: Response) {
 	try {
-		// 将响应内容解析为 JSON 格式
+		// Parse response content as JSON
 		const data = await response.json();
 
-		// 判断解析后的数据是否为对象类型
+		// Check if parsed data is an object
 		if (isObject(data)) {
-			// 将解析后的数据转换为包含错误信息的对象类型
+			// Cast parsed data to object with potential error messages
 			const json = data as { errorMsg?: string, message?: string };
 
-			// 如果解析后的数据中包含 errorMsg 或 message 属性，则显示错误信息
-			// 否则显示响应的状态文本作为错误信息
+			// If errorMsg or message exists, display it; otherwise, display status text
 			message.error(json.errorMsg || json.message || response.statusText);
 		}
 		else {
-			// 如果解析后的数据不是对象类型，则直接显示响应的状态文本作为错误信息
+			// If not an object, display response status text
 			message.error(response.statusText);
 		}
 	}
 	catch (e) {
-		// 如果解析 JSON 格式出错，则打印错误信息到控制台
+		// If JSON parsing fails, log error to console
 		console.error("Error parsing JSON:", e);
 
-		// 显示响应的状态文本作为错误信息
+		// Display response status text as error
 		message.error(response.statusText);
 	}
 
-	// 返回响应对象
+	// Return response object
 	return response;
 }

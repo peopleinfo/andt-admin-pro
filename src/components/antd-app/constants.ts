@@ -1,6 +1,6 @@
-// CSS 变量前缀
+// CSS variable prefix.
 export const prefix = "oo";
-// 基础色
+// Base colors.
 export const colors = [
 	"blue",
 	"purple",
@@ -16,7 +16,7 @@ export const colors = [
 	"gold",
 	"lime",
 ];
-// 品牌色
+// Brand colors.
 export const brandColors = [
 	"colorPrimary",
 	"colorPrimaryBg",
@@ -29,7 +29,7 @@ export const brandColors = [
 	"colorPrimaryText",
 	"colorPrimaryTextActive",
 ];
-// 成功色
+// Success colors.
 export const successColors = [
 	"colorSuccess",
 	"colorSuccessBg",
@@ -42,7 +42,7 @@ export const successColors = [
 	"colorSuccessText",
 	"colorSuccessTextActive",
 ];
-// 警告色
+// Warning colors.
 export const warningColors = [
 	"colorWarning",
 	"colorWarningBg",
@@ -55,7 +55,7 @@ export const warningColors = [
 	"colorWarningText",
 	"colorWarningTextActive",
 ];
-// 错误色
+// Error colors.
 export const errorColors = [
 	"colorError",
 	"colorErrorBg",
@@ -68,7 +68,7 @@ export const errorColors = [
 	"colorErrorText",
 	"colorErrorTextActive",
 ];
-// 信息色
+// Info colors.
 export const infoColors = [
 	"colorInfo",
 	"colorInfoBg",
@@ -81,31 +81,31 @@ export const infoColors = [
 	"colorInfoText",
 	"colorInfoTextActive",
 ];
-// 功能性色
+// Functional colors.
 export const functionalColors = [
 	...successColors,
 	...warningColors,
 	...errorColors,
 	...infoColors,
 ];
-// 中性色
+// Neutral colors.
 export const neutralColors = [
 	"colorText",
 	"colorTextSecondary",
 	"colorTextTertiary",
 	"colorTextQuaternary",
-	// 组件容器背景色
+	// Background color of component container.
 	"colorBgContainer",
 	"colorBgElevated",
-	// 布局背景色
+	// Background color of layout.
 	"colorBgLayout",
 
 	"colorBgSpotlight",
 	"colorBgMask",
-	// 边框色
+	// Border color.
 	"colorBorder",
 	"colorBorderSecondary",
-	// 填充色
+	// Fill color.
 	"colorFill",
 	"colorFillSecondary",
 	"colorFillTertiary",
@@ -118,21 +118,20 @@ export const productLevelColorSystem = [
 export const colorPaletteNumbers = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 export const colorVariantsCount = 10;
 
-// ['blue', 'blue-1', 'blue-2', ……, 'blue-10', 'purple',……]
+// ['blue', 'blue-1', 'blue-2', ..., 'blue-10', 'purple', ...]
 export const baseColorPalettes = colors.flatMap(color =>
 	[color, ...Array.from({ length: colorVariantsCount }, (_, i) => `${color}-${i + 1}`)],
 );
 
 /**
- * antd 的 token 中未提供关于 gray 系列的颜色
+ * Ant Design tokens do not provide colors for the gray series.
  *
- * 相关问题：
+ * Related issues:
  * @see https://github.com/ant-design/ant-design/pull/31129
  * @see https://github.com/ant-design/ant-design/discussions/45411
  * @see https://github.com/ant-design/ant-design/issues/44247
  *
- *
- * 颜色来源：
+ * Color source:
  * @see https://ant.design/docs/spec/colors#neutral-color-palette
  */
 export const neutralColorPalettes = ["#fafafa", "#f5f5f5", "#f0f0f0", "#d9d9d9", "#bfbfbf", "#8c8c8c", "#595959", "#434343", "#262626", "#1f1f1f", "#141414"];

@@ -1,7 +1,7 @@
 /**
- * 开启后端获取路由的情况下，是否发送路由请求获取路由数据
+ * @description When backend routing is enabled, determines whether to send a separate request to fetch routing data.
  *
- * 如果设置为 false，则不会单独发送一个请求获取路由数据，而是从用户详情接口中获取动态路由数据
- * 如果设置为 true，则会单独发送一个请求获取路由数据
+ * If set to false, routing data will not be fetched via a separate request, but instead will be extracted from the user details API.
+ * If set to true, a separate request will be sent to fetch routing data.
  */
 export const isSendRoutingRequest = true;

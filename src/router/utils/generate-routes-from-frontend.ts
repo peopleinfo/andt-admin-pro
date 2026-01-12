@@ -3,13 +3,15 @@ import type { AppRouteRecordRaw } from "#src/router/types";
 import { filterTree } from "#src/utils/tree";
 
 /**
- * 动态生成路由 - 前端方式
+ * @description Dynamically generate routes - Frontend approach.
  */
 export function generateRoutesByFrontend(
 	routes: AppRouteRecordRaw[],
 	roles: string[],
 ) {
-	// 根据角色标识过滤路由表，判断当前用户是否拥有指定权限
+	/**
+	 * @description Filter the route table based on role identifiers to determine if the current user has the specified permissions.
+	 */
 	const finalRoutes = filterTree(routes, (route) => {
 		return hasAuthority(route, roles);
 	});
@@ -18,9 +20,7 @@ export function generateRoutesByFrontend(
 }
 
 /**
- * 判断路由是否有权限访问
- * @param route
- * @param accesses
+ * @description Determine if a route has access permissions.
  */
 function hasAuthority(route: AppRouteRecordRaw, accesses: string[]) {
 	const authority = route.handle?.roles;

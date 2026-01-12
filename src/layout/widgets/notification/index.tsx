@@ -34,15 +34,15 @@ type NotificationEventType = "viewAll" | "makeAll" | "clear" | "read";
 
 interface Props extends ButtonProps {
 	/**
-	 * 显示圆点
+	 * @description Event callback when notification items change.
 	 */
 	onEventChange?: (event: NotificationEventType, item?: NotificationItem) => void
 	/**
-	 * 显示圆点
+	 * @description Whether to show a dot indicator.
 	 */
 	dot?: boolean
 	/**
-	 * 消息列表
+	 * @description List of notification items.
 	 */
 	notifications?: NotificationItem[]
 }
